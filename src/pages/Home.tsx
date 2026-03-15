@@ -56,11 +56,11 @@ export default function Home({ onAddToCart, cart, onOpenLead }: HomeProps) {
 
             <div className="mt-16 flex items-center gap-8">
               <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map(i => (
+                {[10, 22, 35, 48].map(i => (
                   <img 
                     key={i}
                     src={`https://i.pravatar.cc/100?u=${i}`} 
-                    className="w-12 h-12 rounded-full border-4 border-white"
+                    className="w-12 h-12 rounded-full border-4 border-white object-cover"
                     alt="Student"
                   />
                 ))}
@@ -69,7 +69,7 @@ export default function Home({ onAddToCart, cart, onOpenLead }: HomeProps) {
                 <div className="flex items-center gap-1 text-amber-400 mb-1">
                   {[1, 2, 3, 4, 5].map(i => <Star key={i} className="w-4 h-4 fill-current" />)}
                 </div>
-                <p className="text-sm text-slate-500 font-medium">Joined by 2,500+ students globally</p>
+                <p className="text-sm text-slate-500 font-medium">Trusted by thousands</p>
               </div>
             </div>
           </div>
@@ -150,22 +150,29 @@ export default function Home({ onAddToCart, cart, onOpenLead }: HomeProps) {
             <p className="text-slate-500 text-lg">Our instructors come from top institutions such as IIT and IIM and have worked in leading global technology companies.</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-4xl mx-auto">
             {TUTORS.map(tutor => (
-              <div key={tutor.id} className="group">
-                <div className="aspect-square rounded-2xl overflow-hidden mb-6 bg-slate-100">
+              <div key={tutor.id} className="group text-center">
+                <div className="aspect-square rounded-3xl overflow-hidden mb-8 bg-slate-100 shadow-xl shadow-slate-200/50 relative">
                   <img 
                     src={tutor.image} 
                     alt={tutor.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      const target = e.target as HTMLImageElement;
+                      target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(tutor.name)}&background=10b981&color=fff&size=512`;
+                    }}
                   />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{tutor.name}</h3>
-                <p className="text-emerald-600 text-sm font-semibold mb-2">{tutor.designation}</p>
-                <p className="text-slate-400 text-xs mb-4">{tutor.education}</p>
-                <div className="flex flex-wrap gap-2">
+                <h3 className="text-2xl font-bold text-slate-900 mb-1">{tutor.name}</h3>
+                <p className="text-emerald-600 font-bold mb-3">{tutor.designation}</p>
+                <div className="inline-flex items-center px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-full mb-4">
+                  {tutor.education}
+                </div>
+                <div className="flex flex-wrap justify-center gap-2">
                   {tutor.previousCompanies.map(company => (
-                    <span key={company} className="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-2 py-1 bg-slate-50 rounded">
+                    <span key={company} className="text-[10px] font-bold text-slate-500 uppercase tracking-wider px-2 py-1 bg-slate-50 rounded border border-slate-100">
                       {company}
                     </span>
                   ))}

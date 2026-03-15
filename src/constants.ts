@@ -93,39 +93,21 @@ export const COURSES: Course[] = [
 export const TUTORS: Tutor[] = [
   {
     id: '1',
-    name: 'Dr. Ananya Sharma',
-    designation: 'Senior AI Scientist',
-    education: 'PhD in AI, IIT Bombay',
-    previousCompanies: ['Google', 'Microsoft Research'],
-    expertise: 'Deep Learning & NLP',
-    image: 'https://picsum.photos/seed/tutor1/400/400'
+    name: 'Vamsi Nethala',
+    designation: 'Senior Data Scientist',
+    education: 'IIT-KGP',
+    previousCompanies: ['Top Tech Giants'],
+    expertise: 'Data Science & AI',
+    image: '/vamsi.png'
   },
   {
     id: '2',
-    name: 'Vikram Malhotra',
-    designation: 'Lead Data Engineer',
-    education: 'M.Tech, IIT Delhi',
-    previousCompanies: ['Amazon', 'Uber'],
-    expertise: 'Big Data & ML Ops',
-    image: 'https://picsum.photos/seed/tutor2/400/400'
-  },
-  {
-    id: '3',
-    name: 'Sarah Jenkins',
-    designation: 'Data Science Consultant',
-    education: 'MBA, IIM Bangalore',
-    previousCompanies: ['McKinsey', 'Deloitte'],
-    expertise: 'Business Analytics',
-    image: 'https://picsum.photos/seed/tutor3/400/400'
-  },
-  {
-    id: '4',
-    name: 'Rajesh Gupta',
-    designation: 'Computer Vision Expert',
-    education: 'MS, Stanford University',
-    previousCompanies: ['Tesla', 'NVIDIA'],
-    expertise: 'Computer Vision & Robotics',
-    image: 'https://picsum.photos/seed/tutor4/400/400'
+    name: 'Manideepto Das',
+    designation: 'Senior Data Scientist',
+    education: 'IIT-H, IIM-A',
+    previousCompanies: ['Industry Leaders'],
+    expertise: 'Machine Learning & Strategy',
+    image: '/manideepto.png'
   }
 ];
 
